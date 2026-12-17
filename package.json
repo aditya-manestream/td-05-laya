@@ -1,0 +1,12 @@
+{
+  "name": "ms-td-05-laya",
+  "private": true,
+  "description": "TD-05 Laya. Static site; the build copies the motion engine, three.js and the fonts from npm so the deploy carries only our own files.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "animejs": "4.5.0",
+    "three": "0.159.0",
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2"
+  }
+}

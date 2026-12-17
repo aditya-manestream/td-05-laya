@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laya · Motion library for the web</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Laya is a small, free JavaScript motion library that keeps everything on a page moving in time. A Manestream demo site.">
+<meta name="theme-color" content="#161827">
+<meta property="og:title" content="Laya · Motion library for the web">
+<meta property="og:description" content="A rhythm engine for the web. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bricolage-grotesque-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Fixed stage: WebGL engine, the dial (HTML), leader lines and labels -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="dial" aria-hidden="true">
+  <div class="dial-in">
+    <svg class="ring" viewBox="-100 -100 200 200">
+      <g class="segs"></g>
+      <circle class="ring-track" r="80"></circle>
+      <circle class="ring-arc" r="80" pathLength="100"></circle>
+    </svg>
+    <div class="ticks"></div>
+    <canvas class="dial-cv"></canvas>
+    <div class="dial-dom"></div>
+  </div>
+</div>
+<svg class="leaders" aria-hidden="true"></svg>
+<div class="labels" aria-hidden="true"></div>
+<button class="skip-intro mono" type="button" hidden>Skip intro</button>
+
+<header class="hd">
+  <a class="logo" href="#top" aria-label="Laya, back to top"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-word">laya</span></a>
+  <nav class="nav mono" aria-label="Main">
+    <a href="#" class="nav-a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13l3-1 7-7-2-2-7 7-1 3z"/></svg>Studio</a>
+    <a href="#" class="nav-a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l6-2 6 2-6 2-6-2zm2 2v4l4 2 4-2V6"/></svg>Guides</a>
+    <a href="#" class="nav-a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3z M10 2v3h3"/></svg>Docs</a>
+    <button type="button" class="nav-a nav-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Search <kbd>⌘ K</kbd></button>
+    <a href="#" class="nav-a"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5"/></svg>Sign in</a>
+    <a href="#sponsors" class="nav-red">Laya Pro</a>
+  </nav>
+  <button type="button" class="menu-btn mono" aria-expanded="false" aria-controls="mnav">Menu</button>
+</header>
+
+<div class="mnav mono" id="mnav" hidden>
+  <a href="#">Studio</a><a href="#">Guides</a><a href="#">Docs</a><button type="button" class="nav-search">Search</button><a href="#">Sign in</a><a href="#sponsors" class="red">Laya Pro</a>
+</div>
+
+<div class="search" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-box">
+    <h2 id="search-title" class="vh">Search the docs</h2>
+    <div class="search-top">
+      <input type="search" class="search-in" placeholder="Search documentation..." aria-label="Search documentation" autocomplete="off">
+      <button type="button" class="search-close mono" aria-label="Close search">Esc</button>
+    </div>
+    <div class="search-filters mono" role="group" aria-label="Filter results">
+      <button type="button" class="on" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="engine" aria-pressed="false">Engine</button>
+      <button type="button" data-f="editor" aria-pressed="false">Studio</button>
+    </div>
+    <ul class="search-res"></ul>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="sec hero" id="top" data-ch="Intro" data-color="#f2bf58">
+    <div class="wrap hero-in">
+      <h1 class="hero-h"><span class="hero-a">Rhythm engine</span> <span class="cyc-wrap">for <span class="cyc">the web</span><span class="cyc-dot">.</span></span></h1>
+      <p class="hero-p">A small, quick JavaScript library that keeps everything on your page moving in time.</p>
+      <div class="hero-cta">
+        <div class="npm mono"><code>npm i @laya/core</code><button type="button" class="copy" data-copy="npm i @laya/core" aria-label="Copy the install command"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8"/><path d="M3 11V3h8"/></svg></button></div>
+        <a class="btn mono" href="#toolbox">Learn more<span class="bi"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></span></span></a>
+      </div>
+      <p class="plat mono">Lead backers <a href="#sponsors" class="slot">Your logo here</a></p>
+    </div>
+  </section>
+
+  <section class="sec toolbox" id="toolbox" data-ch="Toolbox" data-light>
+    <div class="wrap stick">
+      <h2 class="h2">Every tool a motion designer needs.</h2>
+      <p class="lead">Write motion with the Laya engine, then tune every beat in Laya Studio.</p>
+      <div class="row mono"><a class="btn dark" href="#f-timeline">The engine<span class="bi"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></span></span></a><a class="btn ghost" href="#">The studio<span class="bi ext"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a></div>
+    </div>
+  </section>
+
+  <div class="features">
+    <section class="sec feat" id="f-timeline" data-ch="Timeline" data-color="#c0f037" data-demo="clock" data-file="timeline.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">Timeline</p>
+        <h2 class="h2">Keeps perfect time</h2>
+        <p class="lead">Line up tweens and callbacks on one timeline and keep every part on the beat.</p>
+        <ul class="docs mono"><li><a href="#">Sync tweens</a></li><li><a href="#">Exact time positions</a></li><li><a href="#">Playback controls</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { timeline } from '@laya/core';
+
+const tl = timeline({ loop: true })
+  .add('.hand', { rotate: 360, duration: 6000, ease: 'linear' })
+  .add('.tick', { y: [-8, 0], delay: stagger(30) }, '&lt;&lt;')
+  .label('half', 3000)
+  .call(() =&gt; chime(), 'half');</pre>
+    </section>
+
+    <section class="sec feat" id="f-stagger" data-ch="Stagger" data-color="#b15ef3" data-demo="stagger" data-file="stagger.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">Stagger</p>
+        <h2 class="h2">Ripple through anything</h2>
+        <p class="lead">Spread delays and values across hundreds of targets, starting from any point in a grid.</p>
+        <ul class="docs mono"><li><a href="#">Ripple timing</a></li><li><a href="#">Ripple values</a></li><li><a href="#">Ripples on a timeline</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { timeline, stagger } from '@laya/core';
+
+timeline({ loop: true })
+  .add('.dot', {
+    scale: [{ to: 1.6 }, { to: 0.4 }],
+    delay: stagger(40, { grid: [13, 13], from: 'center' }),
+  });</pre>
+    </section>
+
+    <section class="sec feat" id="f-scroll" data-ch="Scroll" data-color="#154ad9" data-demo="scroll" data-file="scroll.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">Events</p>
+        <h2 class="h2">Scroll sync</h2>
+        <p class="lead">Play, pause or scrub any motion with the page, with exact enter and leave points.</p>
+        <ul class="docs mono"><li><a href="#">Sync modes</a></li><li><a href="#">Enter and leave points</a></li><li><a href="#">Scroll callbacks</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { tween, onScroll, svg } from '@laya/core';
+
+tween(svg.drawable('.line'), {
+  draw: ['0 0', '0 1'],
+  autoplay: onScroll({
+    enter: 'bottom top', leave: 'top bottom',
+    sync: 0.9,
+  }),
+});</pre>
+    </section>
+
+    <section class="sec feat" id="f-layout" data-ch="Layout" data-color="#5ef390" data-demo="layout" data-file="layout.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">Layout</p>
+        <h2 class="h2">Layout that moves itself</h2>
+        <p class="lead">Animate display, grid, flex and DOM order changes without measuring anything by hand.</p>
+        <ul class="docs mono"><li><a href="#">Display changes</a></li><li><a href="#">Enter and leave states</a></li><li><a href="#">Rippled changes</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { layout, stagger } from '@laya/core';
+
+const grid = layout('.cards', {
+  duration: 500, delay: stagger(40),
+});
+
+grid.update(() =&gt; cards.classList.toggle('grid'));</pre>
+    </section>
+
+    <section class="sec feat" id="f-text" data-ch="Text" data-color="#7c59f3" data-demo="text" data-file="text.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">Text</p>
+        <h2 class="h2">Type in motion</h2>
+        <p class="lead">Split text into lines, words and letters, then scramble, wave or reveal it.</p>
+        <ul class="docs mono"><li><a href="#">Scramble</a></li><li><a href="#">Split</a></li><li><a href="#">Splits that resize</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { tween, split, stagger } from '@laya/core';
+
+const { chars } = split('h2', { chars: true });
+
+tween(chars, {
+  y: ['100%', '0%'],
+  delay: stagger(30),
+  ease: 'out(3)',
+});</pre>
+    </section>
+
+    <section class="sec feat" id="f-svg" data-ch="SVG" data-color="#4b4bf1" data-demo="svg" data-file="svg.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">SVG</p>
+        <h2 class="h2">Shapes and paths</h2>
+        <p class="lead">Morph shapes, follow paths and draw lines with the built-in SVG tools.</p>
+        <ul class="docs mono"><li><a href="#">Morph</a></li><li><a href="#">Draw</a></li><li><a href="#">Follow a path</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { tween, svg } from '@laya/core';
+
+tween('.shape', {
+  d: svg.morph('.star'), loop: true, alternate: true,
+});
+tween('.dot', {
+  ...svg.path('.track'), duration: 3000,
+});</pre>
+    </section>
+
+    <section class="sec feat" id="f-three" data-ch="Three.js" data-color="#f3805b" data-demo="three" data-file="three.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">3D</p>
+        <h2 class="h2">3D bridge</h2>
+        <p class="lead">Move three.js objects, materials and instanced meshes with the same simple calls.</p>
+        <ul class="docs mono"><li><a href="#">3D transforms</a></li><li><a href="#">Materials and uniforms</a></li><li><a href="#">Instanced meshes</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { timeline, stagger } from '@laya/core';
+
+timeline({ loop: true })
+  .add(cubes, {
+    y: [0, 0.6, 0], rotateX: 90,
+    delay: stagger(60, { grid: [7, 7], from: 'center' }),
+  });</pre>
+    </section>
+
+    <section class="sec feat" id="f-scope" data-ch="Scope" data-color="#4be3f1" data-demo="scope" data-file="scope.js">
+      <div class="wrap feat-in">
+        <p class="kicker mono">Scope</p>
+        <h2 class="h2">Responsive by default</h2>
+        <p class="lead">Let motion change with media queries using scopes.</p>
+        <ul class="docs mono"><li><a href="#">Media queries</a></li><li><a href="#">Your own root</a></li><li><a href="#">Scoped calls</a></li></ul>
+      </div>
+      <pre class="code-src" hidden>import { scope, tween } from '@laya/core';
+
+scope({
+  mediaQueries: { wide: '(min-width: 800px)' },
+}).add(({ matches }) =&gt; {
+  tween('.dot', { x: matches.wide ? 240 : 0 });
+});</pre>
+    </section>
+  </div>
+
+  <section class="sec modules" id="modules" data-ch="Modules" data-light>
+    <div class="wrap stick">
+      <h2 class="h2">Light, and built in parts.</h2>
+      <p class="lead">Import only the parts you use and keep your bundle small.</p>
+      <ul class="mod-list mono" aria-label="Modules and their sizes"></ul>
+    </div>
+  </section>
+
+  <section class="sec sponsors" id="sponsors" data-ch="Sponsors" data-color="#f2bf58">
+    <div class="wrap">
+      <h2 class="h2">Our backers.</h2>
+      <p class="lead">Laya is free and open source, and it keeps going thanks to the people and teams who back it.</p>
+      <div class="tiers">
+        <div class="tier"><p class="mono tier-n">Platinum</p><div class="tier-slots big"><a href="#" class="slot">Your logo here</a></div></div>
+        <div class="tier"><p class="mono tier-n">Gold</p><div class="tier-slots"><a href="#" class="slot">Your logo here</a><a href="#" class="slot">Your logo here</a></div></div>
+        <div class="tier"><p class="mono tier-n">Silver</p><div class="tier-slots small"><span class="slot filled">Chaiwala Labs</span><a href="#" class="slot">Your logo here</a><a href="#" class="slot">Your logo here</a></div></div>
+      </div>
+      <div class="fund">
+        <div class="fund-top mono"><span>Funding goal</span><span><b class="fund-pct">0</b>%</span></div>
+        <div class="fund-bar"><i></i></div>
+      </div>
+      <div class="avatars" aria-label="Individual sponsors"></div>
+      <a class="btn red mono" href="#"><span class="bh"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.2 2 6.3A2.3 2.3 0 0 1 6 3.2a2.3 2.3 0 0 1 4 3.1z"/></svg></span>Back Laya</a>
+    </div>
+  </section>
+
+  <section class="sec start" id="start" data-ch="Start" data-color="#f2bf58">
+    <div class="wrap start-in">
+      <h2 class="h2">Start moving.</h2>
+      <div class="start-grid">
+        <div>
+          <p class="kicker mono">Getting started</p>
+          <p class="lead">Install Laya with one command:</p>
+          <div class="npm mono"><code>npm i @laya/core</code><button type="button" class="copy" data-copy="npm i @laya/core" aria-label="Copy the install command"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8"/><path d="M3 11V3h8"/></svg></button></div>
+          <p class="lead">Read the docs, or see what Laya Studio can do.</p>
+          <div class="row mono"><a class="btn" href="#">Explore the docs<span class="bi ext"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a><a class="btn ghost" href="#">Meet Laya Studio<span class="bi ext"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a></div>
+        </div>
+        <ul class="start-links mono">
+          <li><a href="#" style="--c:#f3d859">Timer</a></li><li><a href="#" style="--c:#e7f14b">Animation</a></li><li><a href="#" style="--c:#c0f037">Timeline</a></li>
+          <li><a href="#" style="--c:#a2f039">Animatable</a></li><li><a href="#" style="--c:#5ef36b">Draggable</a></li><li><a href="#" style="--c:#5ef390">Layout</a></li>
+          <li><a href="#" style="--c:#4be3f1">Scope</a></li><li><a href="#" style="--c:#154ad9">Events</a></li><li><a href="#" style="--c:#4b4bf1">SVG</a></li>
+          <li><a href="#" style="--c:#7c59f3">Text</a></li><li><a href="#" style="--c:#b15ef3">Utilities</a></li><li><a href="#" style="--c:#f35ed4">Easings</a></li>
+          <li><a href="#" style="--c:#e56098">WAAPI</a></li><li><a href="#" style="--c:#f3805b">Engine</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-spons mono">
+      <div><p class="ft-h">Lead backers</p><a href="#" class="slot">Your logo here</a></div>
+      <div><p class="ft-h">Gold backers</p><a href="#" class="slot">Your logo here</a></div>
+      <div class="ad"><p class="ft-h">Ad</p><span class="slot">Ad slot</span></div>
+    </div>
+    <div class="ft-cols mono">
+      <div><p class="ft-h">Site</p><a href="#top">Home</a><a href="#">Engine docs</a><a href="#">Studio docs</a><a href="#">Easings</a><a href="#">Changelog</a><a href="#">Privacy</a></div>
+      <div><p class="ft-h">Laya Pro</p><a href="#">Get access</a><a href="#">Studio</a><a href="#">Guides</a><a href="#sponsors">Backers</a><a href="#">Sign in</a></div>
+      <div><p class="ft-h">Socials</p><a href="#">X</a><a href="#">Bluesky</a><a href="#">GitHub</a><a href="#">CodePen</a></div>
+      <form class="news" novalidate>
+        <label class="ft-h" for="news-mail">Stay in the loop</label>
+        <div class="news-row"><input id="news-mail" type="email" placeholder="Your email" autocomplete="email" required><button type="submit">Subscribe</button></div>
+        <p class="news-msg" role="status"></p>
+      </form>
+    </div>
+    <p class="ft-copy mono">© 2026 Laya. A Manestream demo site with sample content.</p>
+  </div>
+</footer>
+
+<aside class="hud" aria-label="Chapter tools">
+  <div class="card code-card">
+    <div class="card-hd mono"><span class="card-file">timeline.js</span><button type="button" class="copy code-copy" aria-label="Copy this code">Copy</button></div>
+    <pre class="code"><code></code></pre>
+  </div>
+  <div class="card bundle-card">
+    <div class="card-hd mono"><span>Bundle size</span><span><b class="kb">49.42</b> KB</span></div>
+    <div class="kb-bar"><i></i></div>
+  </div>
+  <div class="card prog-card">
+    <div class="prog" role="slider" tabindex="0" aria-label="Page position by chapter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="notches"></div><i class="prog-hover"></i><i class="prog-cur"></i>
+    </div>
+  </div>
+</aside>
+
+<script src="vendor/anime.umd.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
